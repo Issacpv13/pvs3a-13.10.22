@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本戰國時代互動地圖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="sakura-container">
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+        <div class="sakura-petal"></div>
+    </div>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-kamon"></div>
+            <div class="header-title-group">
+                <h1>日本戰國時代</h1>
+                <p class="subtitle">Sengoku Period Interactive Map</p>
+            </div>
+            <div class="header-kamon" style="transform: scaleX(-1);"></div>
+        </header>
+
+        <div class="quiz-launcher">
+            <button id="start-quiz-btn" class="japanese-btn">
+                <span class="btn-icon">🏯</span>
+                戰國知識測驗
+            </button>
+        </div>
+
+        <main class="map-section">
+            <div id="map"></div>
+            <div id="current-year-display">
+                <span class="year-label">西曆</span>
+                <span id="year-number">1467</span>
+            </div>
+        </main>
+
+        <footer class="timeline-section">
+            <div class="timeline-header">
+                <span class="timeline-title">歷史時間軸</span>
+                <span class="timeline-hint">拖曳滑桿探索戰國歷史</span>
+            </div>
+            <div class="timeline-container">
+                <input type="range" id="timeline-slider" min="1467" max="1615" value="1467" step="1">
+                <div class="timeline-markers">
+                    <div class="marker-item" data-year="1467">
+                        <span class="marker-year">1467</span>
+                        <span class="marker-event">應仁之亂</span>
+                    </div>
+                    <div class="marker-item" data-year="1493">
+                        <span class="marker-year">1493</span>
+                        <span class="marker-event">明應之變</span>
+                    </div>
+                    <div class="marker-item" data-year="1546">
+                        <span class="marker-year">1546</span>
+                        <span class="marker-event">河越夜戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1554">
+                        <span class="marker-year">1554</span>
+                        <span class="marker-event">善德寺之盟</span>
+                    </div>
+                    <div class="marker-item" data-year="1555">
+                        <span class="marker-year">1555</span>
+                        <span class="marker-event">嚴島之戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1560">
+                        <span class="marker-year">1560</span>
+                        <span class="marker-event">桶狹間之戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1561">
+                        <span class="marker-year">1561</span>
+                        <span class="marker-event">川中島合戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1561">
+                        <span class="marker-year">1561</span>
+                        <span class="marker-event">北條征伐</span>
+                    </div>
+                    <div class="marker-item" data-year="1561">
+                        <span class="marker-year">1561</span>
+                        <span class="marker-event">關東管領繼承</span>
+                    </div>
+                    <div class="marker-item" data-year="1562">
+                        <span class="marker-year">1562</span>
+                        <span class="marker-event">清州同盟</span>
+                    </div>
+                    <div class="marker-item" data-year="1565">
+                        <span class="marker-year">1565</span>
+                        <span class="marker-event">永祿之變</span>
+                    </div>
+                    <div class="marker-item" data-year="1567">
+                        <span class="marker-year">1567</span>
+                        <span class="marker-event">攻略美濃</span>
+                    </div>
+                    <div class="marker-item" data-year="1568">
+                        <span class="marker-year">1568</span>
+                        <span class="marker-event">信長上洛</span>
+                    </div>
+                    <div class="marker-item" data-year="1570">
+                        <span class="marker-year">1570</span>
+                        <span class="marker-event">姉川之戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1570">
+                        <span class="marker-year">1570</span>
+                        <span class="marker-event">金崎撤退戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1570">
+                        <span class="marker-year">1570</span>
+                        <span class="marker-event">今山之戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1571">
+                        <span class="marker-year">1571</span>
+                        <span class="marker-event">火燒比叡山</span>
+                    </div>
+                    <div class="marker-item" data-year="1573">
+                        <span class="marker-year">1573</span>
+                        <span class="marker-event">三方原之戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1575">
+                        <span class="marker-year">1575</span>
+                        <span class="marker-event">長篠之戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1577">
+                        <span class="marker-year">1577</span>
+                        <span class="marker-event">手取川之戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1578">
+                        <span class="marker-year">1578</span>
+                        <span class="marker-event">耳川合戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1582">
+                        <span class="marker-year">1582</span>
+                        <span class="marker-event">武田征伐</span>
+                    </div>
+                    <div class="marker-item" data-year="1582">
+                        <span class="marker-year">1582</span>
+                        <span class="marker-event">本能寺之變</span>
+                    </div>
+                    <div class="marker-item" data-year="1582">
+                        <span class="marker-year">1582</span>
+                        <span class="marker-event">中國大返還</span>
+                    </div>
+                    <div class="marker-item" data-year="1582">
+                        <span class="marker-year">1582</span>
+                        <span class="marker-event">天王山之戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1582">
+                        <span class="marker-year">1582</span>
+                        <span class="marker-event">清州會議</span>
+                    </div>
+                    <div class="marker-item" data-year="1583">
+                        <span class="marker-year">1583</span>
+                        <span class="marker-event">賤岳合戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1584">
+                        <span class="marker-year">1584</span>
+                        <span class="marker-event">小牧長久手</span>
+                    </div>
+                    <div class="marker-item" data-year="1584">
+                        <span class="marker-year">1584</span>
+                        <span class="marker-event">沖田畷之戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1585">
+                        <span class="marker-year">1585</span>
+                        <span class="marker-event">四國征伐</span>
+                    </div>
+                    <div class="marker-item" data-year="1587">
+                        <span class="marker-year">1587</span>
+                        <span class="marker-event">九州征伐</span>
+                    </div>
+                    <div class="marker-item" data-year="1590">
+                        <span class="marker-year">1590</span>
+                        <span class="marker-event">小田原開城</span>
+                    </div>
+                    <div class="marker-item" data-year="1592">
+                        <span class="marker-year">1592</span>
+                        <span class="marker-event">文祿之役</span>
+                    </div>
+                    <div class="marker-item" data-year="1597">
+                        <span class="marker-year">1597</span>
+                        <span class="marker-event">慶長之役</span>
+                    </div>
+                    <div class="marker-item" data-year="1600">
+                        <span class="marker-year">1600</span>
+                        <span class="marker-event">關原之戰</span>
+                    </div>
+                    <div class="marker-item" data-year="1603">
+                        <span class="marker-year">1603</span>
+                        <span class="marker-event">江戶幕府</span>
+                    </div>
+                    <div class="marker-item" data-year="1615">
+                        <span class="marker-year">1615</span>
+                        <span class="marker-event">大坂夏之陣</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <div id="event-popup" class="event-popup hidden">
+            <div class="popup-content">
+                <button class="popup-close">&times;</button>
+                <div class="mon-decoration"></div>
+                <div class="corner-decoration top-left"></div>
+                <div class="corner-decoration top-right"></div>
+                <div class="corner-decoration bottom-left"></div>
+                <div class="corner-decoration bottom-right"></div>
+                <div class="popup-header">
+                    <span class="popup-year"></span>
+                    <h2 class="popup-title"></h2>
+                </div>
+                <p class="popup-description"></p>
+                <div class="popup-figures">
+                    <span class="figures-label">相關武將：</span>
+                    <div class="figures-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Modal -->
+        <div id="quiz-modal" class="quiz-modal hidden">
+            <div class="quiz-content">
+                <button class="quiz-close">&times;</button>
+                <div class="quiz-header">
+                    <h2>戰國知識測驗</h2>
+                    <div class="quiz-progress">
+                        問題 <span id="current-q-num">1</span> / <span id="total-q-num">5</span>
+                    </div>
+                </div>
+                
+                <div id="quiz-question-container">
+                    <p class="quiz-question"></p>
+                    <div class="quiz-options"></div>
+                </div>
+
+                <div id="quiz-result-container" class="hidden">
+                    <div class="result-score">
+                        得分：<span id="final-score">0</span> / <span id="total-score">5</span>
+                    </div>
+                    <p class="result-message"></p>
+                    <button id="restart-quiz-btn" class="japanese-btn">再次挑戰</button>
+                </div>
+
+                <div id="answer-analysis" class="analysis-box hidden">
+                    <div class="analysis-header">
+                        <span class="status-icon"></span>
+                        <span class="status-text"></span>
+                    </div>
+                    <p class="analysis-text"></p>
+                    <button id="next-question-btn" class="japanese-btn">下一題</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+
+    <!-- SVG Filters for Ink Effects -->
+    <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true" focusable="false">
+        <defs>
+            <filter id="ink-bleed">
+                <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" />
+                <feGaussianBlur stdDeviation="0.5" result="blur" />
+                <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
+        </defs>
+    </svg>
+</body>
+</html>
